@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>선생님 소개 페이지</title>
+<meta name="claude:search" content="초등학교 담임 선생님을 소개하는 개인 웹사이트입니다. 칠판 그림이 있는 첫 화면, 선생님 소개, 교육 철학, 우리 반 하루 일과, 좋아하는 것, 학부모 상담 안내로 구성되어 있습니다. 칠판 초록색과 연필 노란색을 쓴 따뜻한 학급 홈페이지, 교사 프로필 페이지 형태입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#15201b);--ink:light-dark(#1d2a24,#eef3ee);--soft:light-dark(#55635c,#b6c4bc);--board:#1f4d3a;--board2:#173b2c;--chalk:#f4f1e6;--yel:#ffd23f;--acc:#ff6b4a;--card:light-dark(#fff,#1d2b24);--line:light-dark(#ece6d2,#2c3d34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:14px}
+.band{padding-block:clamp(40px,6vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--soft);max-width:62ch;margin:0 0 28px}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--board2);color:var(--chalk);display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:Jua,sans-serif;font-weight:400;font-size:22px;margin-right:auto}
+nav .links{display:flex;gap:4px;overflow-x:auto}
+nav .links a{flex:none;text-decoration:none;padding:8px 12px;border-radius:99px;font-size:15px}
+nav .links a:hover,nav .links a:focus-visible{background:rgba(255,255,255,.12);outline:none}
+</style>
+<nav>
+  <b>하늘반 이야기</b>
+  <div class="links">
+    <a href="#about">소개</a><a href="#belief">교육 철학</a><a href="#day">하루</a><a href="#likes">좋아하는 것</a><a href="#parents">학부모님께</a>
+  </div>
+</nav>
+
+<style>
+.hero{background:var(--board);color:var(--chalk)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,58px);margin:10px 0 18px}
+.hero p{font-size:17px;max-width:40ch;opacity:.92;margin:0 0 24px}
+.tag{display:inline-block;background:var(--yel);color:#1d2a24;padding:4px 12px;border-radius:99px;font-size:14px;font-weight:700}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--yel);color:#1d2a24;text-decoration:none;font-weight:700}
+.btn.ghost{background:transparent;color:var(--chalk);border:2px solid rgba(244,241,230,.5)}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sample{font-size:13px;opacity:.75;margin-top:18px}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{order:-1}}
+</style>
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <span class="tag">초등학교 담임 교사</span>
+      <h1>천천히, 함께,<br>끝까지 해내는 반</h1>
+      <p>안녕하세요. 아이들이 스스로 생각하고, 친구와 함께 배우고, 어제보다 한 걸음 더 가는 교실을 만들고 있는 김하늘 선생님입니다.</p>
+      <div class="btns">
+        <a class="btn" href="#about">선생님 알아보기</a>
+        <a class="btn ghost" href="#parents">상담 안내</a>
+      </div>
+      <div class="sample">이름·학교·학년 등은 예시예요. 실제 내용으로 바꿔 쓰세요.</div>
+    </div>
+    <svg viewBox="0 0 560 420" role="img" aria-label="칠판과 교탁이 있는 교실 그림">
+      <rect x="0" y="0" width="560" height="420" fill="#2a5e48" rx="18"/>
+      <rect x="0" y="300" width="560" height="120" fill="#c9905a" rx="0"/>
+      <rect x="0" y="300" width="560" height="10" fill="#a8723f"/>
+      <rect x="40" y="36" width="480" height="232" rx="8" fill="#8a5a33"/>
+      <rect x="52" y="48" width="456" height="208" rx="4" fill="#163d2d"/>
+      <rect x="52" y="48" width="456" height="40" fill="#1b4634" opacity=".6"/>
+      <text x="80" y="110" fill="#f4f1e6" font-family="Jua, sans-serif" font-size="34">안녕, 친구들!</text>
+      <text x="80" y="150" fill="#ffd23f" font-family="Jua, sans-serif" font-size="20">오늘의 목표: 서로의 말을 끝까지 듣기</text>
+      <g stroke="#f4f1e6" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M84 210 q20 -30 40 0 t40 0"/>
+        <circle cx="400" cy="190" r="26"/>
+        <path d="M388 186 h0 M412 186 h0" stroke-width="6"/>
+        <path d="M388 200 q12 10 24 0"/>
+        <path d="M200 225 l20 -40 l20 40 z"/>
+        <path d="M280 220 h70 M315 185 v70" opacity=".7"/>
+      </g>
+      <text x="460" y="240" fill="#ff6b4a" font-family="Jua, sans-serif" font-size="22">12.12</text>
+      <rect x="140" y="262" width="280" height="10" rx="3" fill="#6e4426"/>
+      <rect x="170" y="256" width="40" height="7" rx="3" fill="#f4f1e6"/>
+      <rect x="220" y="257" width="26" height="6" rx="3" fill="#ffd23f"/>
+      <g>
+        <rect x="190" y="320" width="180" height="70" rx="6" fill="#7c4e2b"/>
+        <rect x="190" y="320" width="180" height="14" rx="4" fill="#99643a"/>
+        <ellipse cx="280" cy="398" rx="110" ry="8" fill="#000" opacity=".15"/>
+        <circle cx="236" cy="310" r="13" fill="#ff6b4a"/>
+        <path d="M236 297 q4 -8 10 -6" stroke="#5a3a1c" stroke-width="3" fill="none"/>
+        <ellipse cx="248" cy="296" rx="7" ry="3.5" fill="#5f9e4a"/>
+        <rect x="300" y="296" width="44" height="24" rx="3" fill="#ffd23f"/>
+        <rect x="300" y="296" width="44" height="6" fill="#e9b820"/>
+      </g>
+      <g transform="translate(470 330)">
+        <rect x="-4" y="-60" width="8" height="64" fill="#6e4426"/>
+        <ellipse cx="0" cy="-74" rx="30" ry="26" fill="#5f9e4a"/>
+        <ellipse cx="-10" cy="-82" rx="14" ry="10" fill="#7fbf63"/>
+        <path d="M-18 0 h36 l-6 34 h-24 z" fill="#ff6b4a"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.facts small{display:block;color:var(--soft);font-size:13px}
+.facts strong{font-size:19px}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="about band" id="about">
+  <div class="wrap">
+    <div>
+      <h2>선생님을 소개합니다</h2>
+      <p class="lead">아이들 앞에 서는 일이 여전히 설레는 초등학교 교사입니다. 공부를 잘하는 아이보다 배우는 걸 좋아하는 아이로 자라도록 돕고 싶어요. 교실에서는 많이 묻고, 많이 기다리고, 잘한 건 구체적으로 칭찬합니다.</p>
+      <p class="lead" style="margin:0">아이들이 실수해도 괜찮다고 느끼는 교실, 질문이 많을수록 좋은 교실. 그게 제가 매년 3월에 다시 세우는 목표입니다.</p>
+    </div>
+    <ul class="facts">
+      <li><small>이름</small><strong>김하늘 선생님</strong></li>
+      <li><small>올해 맡은 반</small><strong>3학년 2반</strong></li>
+      <li><small>학교</small><strong>푸른숲초등학교</strong></li>
+      <li><small>관심 분야</small><strong>독서·체육·AI 활용 수업</strong></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.belief{background:var(--yel);color:#1d2a24}
+.belief .lead{color:#3d4a3f}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps div{background:#fffaf0;border-radius:18px;padding:24px}
+.steps h3{font-size:26px;margin-bottom:8px}
+.steps span{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--board);color:var(--chalk);font-family:Jua,sans-serif;font-size:20px;margin-bottom:12px}
+.steps p{margin:0}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="belief band" id="belief">
+  <div class="wrap">
+    <h2>이렇게 가르칩니다</h2>
+    <p class="lead">교실에서 지키는 세 가지 약속이에요.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<style>
+.day .rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.row time{font-weight:700;color:var(--soft);font-size:15px}
+.bar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;border-left:0;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:8px;background:var(--c)}
+.bar b{margin-left:8px}
+.bar em{font-style:normal;color:var(--soft);margin-left:8px;font-size:15px}
+@media(max-width:520px){.row{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="day band" id="day">
+  <div class="wrap">
+    <h2>우리 반의 하루</h2>
+    <p class="lead">매일 비슷한 흐름으로 지내서 아이들이 다음에 뭘 할지 알고 편하게 움직여요.</p>
+    <div class="rows" id="rows"></div>
+  </div>
+</section>
+
+<style>
+.likes{background:var(--board);color:var(--chalk)}
+.likes .lead{color:#cfdcd3}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards div{background:var(--board2);border-radius:18px;padding:24px}
+.cards h3{font-size:26px;color:var(--yel);margin-bottom:8px}
+.cards p{margin:0;opacity:.92}
+.cards svg{width:56px;height:56px;margin-bottom:10px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="likes band" id="likes">
+  <div class="wrap">
+    <h2>선생님이 좋아하는 것</h2>
+    <p class="lead">교실 밖의 제 모습도 조금 알려드릴게요.</p>
+    <div class="cards">
+      <div>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="34" cy="10" r="6" fill="#ffd23f"/><path d="M30 18 l-8 14 l10 6 l-4 14 M22 32 l-10 4 M30 20 l10 8 l8 -2" stroke="#f4f1e6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>달리기</h3>
+        <p>주말 아침마다 달려요. 10km 대회를 준비하면서 "꾸준함이 재능을 이긴다"는 걸 몸으로 배우는 중이고, 그 이야기를 아이들에게도 자주 해줍니다.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 12 q11 -4 22 2 v32 q-11 -6 -22 -2 z" fill="#f4f1e6"/><path d="M50 12 q-11 -4 -22 2 v32 q11 -6 22 -2 z" fill="#ffd23f"/></svg>
+        <h3>그림책 읽기</h3>
+        <p>아침 독서 시간에 그림책을 한 권씩 읽어줘요. 짧은 이야기 하나로 하루 대화가 시작됩니다.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="12" width="40" height="28" rx="4" fill="#f4f1e6"/><rect x="14" y="18" width="18" height="4" rx="2" fill="#1f4d3a"/><rect x="14" y="26" width="26" height="4" rx="2" fill="#ff6b4a"/><rect x="20" y="42" width="16" height="4" rx="2" fill="#ffd23f"/></svg>
+        <h3>AI로 일 줄이기</h3>
+        <p>가정통신문 초안이나 수업 자료 정리에 AI를 써요. 줄인 시간은 아이들 한 명 한 명을 보는 데 씁니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.parents .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.info{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.info dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px}
+.info dt{color:var(--soft)}
+.info dd{margin:0;font-weight:700}
+.note{background:var(--acc);color:#fff;border-radius:14px;padding:14px 18px;margin-top:16px}
+@media(max-width:760px){.parents .wrap{grid-template-columns:1fr}}
+</style>
+<section class="parents band" id="parents">
+  <div class="wrap">
+    <div>
+      <h2>학부모님께</h2>
+      <p class="lead">아이에 대해 궁금한 점이나 걱정되는 일이 있으면 편하게 연락 주세요. 작은 이야기라도 미리 알려주시면 교실에서 아이를 더 잘 살필 수 있어요.</p>
+      <p class="lead" style="margin:0">상담은 미리 시간을 정해서 하면 더 충분히 이야기 나눌 수 있습니다.</p>
+    </div>
+    <div class="info">
+      <dl>
+        <dt>상담 가능 시간</dt><dd>평일 오후 3시 ~ 4시 30분</dd>
+        <dt>연락 방법</dt><dd>학교 알림장 앱 메시지</dd>
+        <dt>학교 전화</dt><dd>02-555-0123 (교무실)</dd>
+        <dt>답장</dt><dd>근무 시간 안에 드려요</dd>
+      </dl>
+      <div class="note">퇴근 후와 주말에는 답장이 늦을 수 있어요. 급한 일은 교무실로 연락해 주세요.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--board2);color:#cfdcd3;text-align:center;padding:28px 16px;font-size:14px}
+footer b{font-family:Jua,sans-serif;font-weight:400;font-size:20px;color:var(--chalk);display:block}
+</style>
+<footer><b>하늘반 이야기</b>푸른숲초등학교 3학년 2반 · 김하늘 선생님</footer>
+
+<script>
+{
+  const steps=[
+    ['기다려 주기','정답을 바로 알려주지 않아요. 스스로 생각할 시간을 충분히 주고, 틀린 답에서도 배울 점을 함께 찾습니다.'],
+    ['함께 배우기','짝 활동과 모둠 활동을 자주 해요. 친구에게 설명하면서 아이들이 더 깊이 이해합니다.'],
+    ['구체적으로 칭찬하기','"잘했어"보다 "끝까지 다시 확인한 게 좋았어"처럼 노력을 짚어서 칭찬해요.']
+  ];
+  document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div><span>${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+  const rows=[
+    ['08:40','아침 독서','그림책 한 권 함께 읽기','var(--yel)'],
+    ['09:00','1~2교시','국어·수학 집중 시간','var(--board)'],
+    ['10:30','중간 놀이','운동장에서 신나게','var(--acc)'],
+    ['10:50','3~4교시','과학·사회·체육','var(--board)'],
+    ['12:10','점심시간','골고루 먹기 도전','var(--yel)'],
+    ['13:10','5교시','창의 활동·마무리','var(--board)'],
+    ['14:00','하루 돌아보기','오늘 잘한 점 한 가지 말하기','var(--acc)']
+  ];
+  document.getElementById('rows').innerHTML=rows.map(r=>`<div class="row"><time>${r[0]}</time><div class="bar" style="--c:${r[3]}"><i></i><b>${r[1]}</b><em>${r[2]}</em></div></div>`).join('');
+}
+</script>
+</body>
+</html>
